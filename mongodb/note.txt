@@ -1,0 +1,62 @@
+1. database - it's a place where data is stored.
+2. data = its raw facts.
+3. information = its meaningful data.
+
+4. types of databases:
+~2:
+
+1. sql => structured query language
+eg = mysql, postgresql, oracle...
+
+2.nosql => non sql db which dont use sqlanguuage.
+eg = mongodb,redis, dynamodb
+
+99.999% data is in form of json, xml format.
+
+json = javascript object notation. =>{"key": value};
+xml = extensible markup language. => tags format like html.
+
+structure:
+1. database : eg=amazon db;
+2. collection : eg = product, movie, aws ...
+3. document : eg = every single entry in collection.
+
+mongosh - mongodb shell
+
+show dbs or show databases -- will give you all the databases present in your system. default - admin, config, local..
+
+test: default database. (but we don't generally work on default database).
+use database_name : it is used to change the database to other db so to work on it.
+db: to check the current database(database you are working on).
+exit or ctrl c will kill the mongosh.
+to create new database - use db-name.
+
+now on typing show dbs we cant find the newly created database. why?
+
+unless n until you don't have atleast 1 collection in it, (be it empty), then it will not be shown inside show dbs. means 0 document collection will also work. 
+
+db.createCollection('collection_name');
+
+show collections = show the list of collection in a database.
+
+to delete a collection = db.collection_name.drop()
+and it will return true so it is deleted.
+
+db.dropDatabase() - it will drop full database.
+
+CRUD PROPERTIES:
+
+create- inside a database and inside a collection we can insert or create new entries using insertOne and insertMany.
+db.collection.insertOne({...})
+db.collection.insertMany([{...}{...}])
+
+read - we can read the collection entries using find and we can either read entire entries  or specify the ones we want to read.
+eg - db.movies.find() - it will return _id and other details we have given.
+or db.movies.find({...}) - it will only give the document that match specified entry.
+
+update - t will change any document particualr value.
+eg - db.movies.updateOne({...},{$set: {...}}) - it accepts two parameters and the second one consist of another {}
+updateMany option is also available.
+
+delete - delete any document based on any condition or specification of a document is provided
+eg- db.movies.deleteOne({...})

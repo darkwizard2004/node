@@ -1,0 +1,115 @@
+question=>
+
+what is difference between authentication and authorization??
+
+anology- going to college for admission,
+you give them your details and they verify you and store it in database, thats make your signup part in college.
+then they get about your approval like name,age,course,etc.. to login you into college.
+
+then they provide you give id card(token) which allow you to access different college premises based on your icard oower level.
+
+authentication => signup/login => bcrypt
+authorization => token/access providing => JWT(json web token).
+
+note: password are not stored directly.
+first we need to hash the password and then store it.
+
+"123"-->{hashing} -->sghuged%$#chdkhb121#... --> [means get in the format which is non decodable].
+
+problem is that the any other person having same password also have same hash code stored in db. as process of hashing is same for both;
+and if some privacy breach is there to any password, then there also a thret to other credential as well with same password.
+
+to solve this problem before hashing a salt is added in each password which is different each time.
+because of this salt password is entirely changed
+
+"123" + "abc"(salt) -->{hashing} -->sghuged%$#chdkhb121#...
+"123" + "aa!"(salt) -->{hashing} -->shjhe5r6gkgy7*&&fjhg...
+
+first we will create the schema-model in a new model file.
+now we will create the routes.
+
+
+
+now password cant be save directly it has to be hashed and we install bcrypt for such task.
+we use in ____.controller.js in the similar fashion as import bcrypt from 'bcrypt'
+after installing bcrypt in folder usin npm install bcrypt
+
+password: bcrypt.hashSync(password,10) we generally use 10 or 12.
+in first parameter the variable name is given.
+
+
+like we have hashSync we also have compareSync which will check the entered password and hash password.
+if after checking both are same then it will give true and if not then false.
+
+
+for login we only need email and password, thats why using brain and what to be include and what not to be is also an important part in developing such projects.
+
+we can check about the code by http status code on browser
+
+
+middleWare??? = middleman
+
+it is an entity that exist between two different entities.
+
+if there is a connection establishing between client and database, then it doesnt perform directly.
+there is something in between them and checks that the request will be send further or neglected while responding erre.
+
+a request can go through several middlewares to reach to the last server.
+
+eg =>
+
+user/customer => local ISP(nehru nagar) => ghaziabad ISP => INDIA ISP => jio server.
+here,
+user/customer = client,
+local ISP, ghaziabad ISP, INDIA ISP = middleware, (can send the request further by next() and terminate the request by responding negative).
+INDIA ISP = server (will respond to client definitely weather it can be positive or negative).
+
+note: number of middleWare possible = infinite.
+
+writing middleware:- it takes the callback function and it accepts 3 parameters.
+
+~for any method, any path:
+App.use((req,res,next)=>{...logic...}) --> //all incoming request
+
+~for any method, but for a particular path
+App.use('/mak',(req,res,next)=>{...logic...}) --> //route specific
+
+context for token ?
+
+/api/restaurants --> gives details of all restaurants to everyone.
+but our concern is that only authorised person can become eleigible to access this.
+
+so between client and server we establish a middleware that checks that person is autorised or not.
+if authorised --> proceeds the request to the server.
+if not authorised --> gives the response of error.
+
+here we use token for this.
+
+whoever tries to access the details through server.
+will have to go through checking of the token it gets during login.
+
+login --> token
+if(token){
+    middleware - yes - show details
+}
+else{
+    middleware - no - you dont have rights response.
+}
+
+how to create and send the tokens.
+
+1. JWT will create the token for us.
+for creation - jwt.sign(payload, secretOrPrivateKey, [options, callback])
+payload is the data that we will provide. it can be anything but in our case we give id
+secretkey can be anyything specified by us.
+options - here we can specify any detail to the token.
+for eg - expiresIn: '60m' - after 60 minutes we will loose our token.
+
+terminal - npm install jsonwebtoken
+
+now after generating token we get the token on login post request.
+but we have to check the token in /api/restaurants.
+so we have to send the token: send to headers.
+
+
+

@@ -1,0 +1,159 @@
+on performing any change in the server , we need to resave ad restart it again and again.
+
+but its a time taking process and is not suitable in working with real life projects.
+
+hence, we use a nodemon package which automatically restarts the server.
+
+therefore in starting we use in terminal and file other than index.js-
+
+1. npm init -y or npm init with enters.
+2. in script tag of package.json file write "start": "node index.js"
+but now we write "start":"nodemon index.js"
+3.npm install express
+4.npm install nodemon
+
+by doing this we get a node_modules folder consisting of various folders, package-lock.json because of express, package.json coz of node.
+we also create index.js file and start a server using:
+
+const express = require('express'); // 1
+const app = express(); // 2
+
+get and post request // 3
+for eg = 
+app.get('/', (req,res)=>{
+    res.send("...");
+});
+
+listen on a specfied port: for eg : //4
+
+const PORT = 5050;
+app.listen(PORT, ()={
+    console.log(`server is running at port:{PORT}`);
+});
+
+now we can open localhost:5050/ in browser to acknowldege the activities involved in the server.
+
+by using nodemon we dont have to restart server and again and again and automatically perform all the changes on the server that we have made.
+
+how client, server, db interact with each other?
+
+1. client made any request to access anything on a browser to a server.
+2. server collects the request,understand the requirements and ask the required data from the database(mongodb).
+3. database perform and operations inside it retreives the required data and send the response/data to the server.
+4. server than uses that data to performs a response and sends it to the client.
+5. client receives the request and get the required knowldege.
+
+Q: how server and database interact or how can we establish connection of js to the srever?
+
+problem: the server uses js language to work and datbase uses json language so they primarly not compatible to interact with each other.
+
+so we have to convert js to json while transferring request from server to database 
+and json to js while tranferring data from database to server.
+
+this is done by ODM = object data manager, which provide the required usecase specified above.
+in our case mongoose is used as we are working with mongodb.
+so we use mongoose package.
+
+our work is to connect mongoose pagckage with our server using:
+const mongoose = require('mongoose');
+mongoose.connect('mongodb://127.0.0.1:27017/test')
+
+not forget to install mongoose by: npm install mongoose in terminal.
+
+remember not use ; after the statement of connect as it will terminate connection.
+
+note:- connect statement give a promise hence we ghave to involve .then and .cath statements as well.
+.then(()=>{console.log('connected to mongoDB')})
+.catch(()=>{console.log('not connected to mongoDB')})
+remember not to use ; after both the statements as well it will terminate the flow of statement.
+
+now path of mongodb:-mongodb://127.0.0.1:27017/test'
+
+127.0.0.1:27017 - it is the path of localhost.
+it allow us to use local database only.
+our motive is to use cloud database.(atlas);
+test - it is the default database that is connected to our server.
+if we want to change the connected database then we simply change the name of database.
+
+now we use MVC architecture to use in it.
+model,view,controller
+
+here view is taken care by react so we only see it there.
+
+model = work related to database.
+controller = controls the execution of the workflow.
+
+we download 3 more folders: 1.controllers, 2.models, 3.routes
+for every folder we create we can create respective models in it like restaurant.controller.js, restaurant.models.js, restaurant.route.js
+
+gaol:
+first we have to form the schema(blueprint) of the database(tells how database will look like) and then we will create models/collections based on it.
+
+in model we write everything related to db and then define schema and create model in it.
+
+note: here we are using previous es version which include commonjs by default in type inside package.json
+and write the require statement according to it.
+
+we can also use newer es version using import... from '...' statement.
+first we have to change type to module form commonjs.
+
+we can perform certain line of operation inside models:
+
+import mongoose from 'mongoose';
+const blogSchema = new mongoose.Schema({});
+
+here we can specify any name to schema.
+in {} we write the schema.
+
+now we can define models.
+
+const Blog = mongoose.model('Blog', blogSchema);
+
+here blog is a variable name which is imporrtant to specify so to save it in memory and access the model later easily.
+we can give any variable name instead of blog.
+
+mongoose.model needs no changes in them.
+
+'blog' - its a name of the model we can see in the database.
+we an change it according to our preferences.
+
+blogSchema- it is a name of the schema we are using to create a model.
+
+and then we export the the model using export statement so to use it in other files as well.
+export default blog(varibale name).
+
+now we have to connect this model to cloud db.
+
+for this we create account on atlas mongodb:
+
+ 1.then create a new project with any name.
+ 2.go to cluster and choose the free connection.
+ 3.we will get an username and password for that project.
+ 4. we will save it somewhere.
+ 5.then there is a ooption for establishing connection and we choose for vs code.
+ 6. copy it and paste it on mongoose.connect('mongodb://127.0.0.1:27017/mak_1') inside '...'
+ then there is a connection of our server to database.
+ hence we connected to cloud database.
+
+after doing all this we are willing to create our project.
+for this we go to route.js file and perform crud operations.
+
+to perform this oprations we first need to make sure that file knows about app on which operations have to be performed.
+
+for this we declare a function with argument app and export it to main index.js file.
+iporting it in index.js, always note that path will include .js in the end.
+and call the function while giving the parameter app.
+export default function restaurantRoute(app){
+
+    app.post('/api/restaurants', (req,res)=>{});
+}
+
+(req,res)=>{...} - it is a logic and we write login in controllers.
+
+hence in controller folder and js file we create a function and export it
+
+1.create - uses post
+
+
+
+req.body by default is undefined and if we want to see data:
